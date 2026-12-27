@@ -955,9 +955,18 @@ a {
   border-radius: var(--radius-lg);
   padding: 3.2rem;
   display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 3rem;
   box-shadow: var(--shadow-lg);
+}
+
+.hero-copy,
+.hero-visual,
+.lab-left,
+.lab-right,
+.reserve-left,
+.reserve-right {
+  min-width: 0;
 }
 
 .pack-options {
@@ -967,15 +976,22 @@ a {
   margin-top: 1.8rem;
 }
 
+.pack-option {
+  position: relative;
+  display: block;
+}
+
 .pack-option input {
   position: absolute;
   opacity: 0;
+  pointer-events: none;
 }
 
 .pack-content {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.85rem;
   padding: 1rem 1.2rem;
   background: rgba(255, 255, 255, 0.78);
   border: 1.5px solid var(--border);
@@ -1082,6 +1098,7 @@ a {
   justify-content: center;
   gap: 0.75rem;
   min-height: 360px;
+  overflow-wrap: anywhere;
 }
 
 .waitlist-success[hidden] {
@@ -1102,6 +1119,8 @@ a {
 
 .success-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
   margin-top: 0.5rem;
 }
@@ -1354,7 +1373,7 @@ a {
   .hero-grid,
   .lab-shell,
   .reserve-card {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .craft-grid {
@@ -1398,7 +1417,16 @@ a {
 
   .lab-shell,
   .reserve-card {
-    padding: 1.75rem;
+    padding: 1.35rem;
+  }
+
+  .waitlist-form,
+  .waitlist-success {
+    padding: 1.35rem;
+  }
+
+  .pack-content {
+    padding: 0.9rem 1rem;
   }
 
   .cinema-ui {
