@@ -84,9 +84,9 @@
 
   // Ritual Pairing Selector
   const ritualCopy = {
-    morning: '<strong>07:00 AM · 6°C First Pour:</strong> Rehydrates cleanly before coffee with crisp cucumber aroma and gentle pH 8.8+ balance.',
-    studio: '<strong>02:30 PM · Desk Reset:</strong> Faceted bottle clarity and light silica-mineral mouthfeel without sugar crashes.',
-    evening: '<strong>06:15 PM · Golden Hour:</strong> Pairs effortlessly with light Japanese fare, citrus, or post-movement recovery.'
+    morning: '<strong>07:00 AM · 6°C First Pour:</strong> Rehydrates cleanly before morning chai or filter coffee with crisp cucumber aroma and gentle pH 8.8+ balance.',
+    studio: '<strong>02:30 PM · Afternoon Heat Reset:</strong> Crafted for warm Indian afternoons—faceted bottle clarity and light silica-mineral mouthfeel without sugar crashes.',
+    evening: '<strong>06:15 PM · Golden Hour:</strong> Pairs effortlessly with fresh lime, coastal meals, or post-yoga &amp; gym recovery.'
   };
   const ritualPills = document.querySelectorAll('.ritual-pill');
   const ritualText = document.getElementById('ritualText');
@@ -350,11 +350,16 @@
   waitlistForm?.addEventListener('submit', e => {
     e.preventDefault();
     const name = document.getElementById('userName')?.value.trim() || 'Guest';
+    const rawPhone = document.getElementById('userPhone')?.value.trim() || '';
+    const phone = rawPhone ? `+91 ${rawPhone}` : '';
     const email = document.getElementById('userEmail')?.value.trim() || '';
+    const city = document.getElementById('userCity')?.value.trim() || '';
     const selectedPack = document.querySelector('input[name="pack"]:checked')?.value || 'Daily Ritual 6-Pack';
 
     if (successSummary) {
-      successSummary.innerHTML = `Thank you, <strong>${name}</strong>. Your early-access reservation for <strong>${selectedPack}</strong> has been logged for <strong>${email}</strong>.`;
+      const contactParts = [phone, email].filter(Boolean).join(' · ');
+      const citySuffix = city ? ` (${city})` : '';
+      successSummary.innerHTML = `Thank you, <strong>${name}</strong>. Your early-access reservation for <strong>${selectedPack}</strong> has been logged for <strong>${contactParts}</strong>${citySuffix}.`;
     }
     waitlistForm.hidden = true;
     waitlistSuccess.hidden = false;
