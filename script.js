@@ -341,28 +341,73 @@
   });
 
   // Waitlist / Drop 01 Reservation Form
+  const LEAD_API_URL = 'https://waterr-amber-backend.netlify.app/api/submit-lead';
   const waitlistForm = document.getElementById('waitlistForm');
   const waitlistSuccess = document.getElementById('waitlistSuccess');
   const successSummary = document.getElementById('successSummary');
+  const formError = document.getElementById('formError');
+  const submitLeadBtn = document.getElementById('submitLeadBtn');
   const copyInviteBtn = document.getElementById('copyInviteBtn');
   const resetFormBtn = document.getElementById('resetFormBtn');
 
-  waitlistForm?.addEventListener('submit', e => {
+  waitlistForm?.addEventListener('submit', async e => {
     e.preventDefault();
-    const name = document.getElementById('userName')?.value.trim() || 'Guest';
+    if (formError) {
+      formError.hidden = true;
+      formError.textContent = '';
+    }
+
+    const name = document.getElementById('userName')?.value.trim() || '';
     const rawPhone = document.getElementById('userPhone')?.value.trim() || '';
-    const phone = rawPhone ? `+91 ${rawPhone}` : '';
     const email = document.getElementById('userEmail')?.value.trim() || '';
     const city = document.getElementById('userCity')?.value.trim() || '';
-    const selectedPack = document.querySelector('input[name="pack"]:checked')?.value || 'Daily Ritual 6-Pack';
+    const botField = document.getElementById('botField')?.value || '';
+    const selectedPack = document.querySelector('input[name="pack"]:checked')?.value || 'Daily Ritual 6-Pack (6 × 500ml) — ₹799';
 
-    if (successSummary) {
-      const contactParts = [phone, email].filter(Boolean).join(' · ');
-      const citySuffix = city ? ` (${city})` : '';
-      successSummary.innerHTML = `Thank you, <strong>${name}</strong>. Your early-access reservation for <strong>${selectedPack}</strong> has been logged for <strong>${contactParts}</strong>${citySuffix}.`;
+    if (submitLeadBtn) {
+      submitLeadBtn.disabled = true;
+      submitLeadBtn.textContent = 'Reserving Allocation...';
     }
-    waitlistForm.hidden = true;
-    waitlistSuccess.hidden = false;
+
+    try {
+      const response = await fetch(LEAD_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          phone: rawPhone,
+          email,
+          city,
+          pack: selectedPack,
+          source: 'waterr-amber-landing',
+          botField
+        })
+      });
+
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || 'Could not submit reservation right now.');
+      }
+
+      const phone = rawPhone.startsWith('+') ? rawPhone : `+91 ${rawPhone}`;
+      if (successSummary) {
+        const contactParts = [phone, email].filter(Boolean).join(' · ');
+        const citySuffix = city ? ` (${city})` : '';
+        successSummary.innerHTML = `Thank you, <strong>${name}</strong>. Your early-access reservation for <strong>${selectedPack}</strong> has been saved for <strong>${contactParts}</strong>${citySuffix}.`;
+      }
+      waitlistForm.hidden = true;
+      waitlistSuccess.hidden = false;
+    } catch (err) {
+      if (formError) {
+        formError.textContent = err instanceof Error ? err.message : 'Unable to reach server. Please try again.';
+        formError.hidden = false;
+      }
+    } finally {
+      if (submitLeadBtn) {
+        submitLeadBtn.disabled = false;
+        submitLeadBtn.textContent = 'Claim Early Access Pass';
+      }
+    }
   });
 
   resetFormBtn?.addEventListener('click', () => {
