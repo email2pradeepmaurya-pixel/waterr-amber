@@ -494,6 +494,10 @@
               <h3>Early Access Allocation</h3>
               <p class="form-note">Zero payment charged today. Receive your priority Drop 01 UPI &amp; checkout link on WhatsApp and email at launch.</p>
 
+              <p class="honeypot-field" aria-hidden="true">
+                <label>Leave blank: <input type="text" id="botField" name="botField" tabindex="-1" autocomplete="off"></label>
+              </p>
+
               <div class="field-group">
                 <label for="userName">Full Name</label>
                 <input type="text" id="userName" name="name" placeholder="Aarav Sharma" required>
@@ -517,7 +521,9 @@
                 <input type="text" id="userCity" name="city" placeholder="Mumbai 400001 / Bengaluru 560001">
               </div>
 
-              <button type="submit" class="btn btn-primary btn-lg btn-block">
+              <p class="form-error" id="formError" role="alert" hidden></p>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitLeadBtn">
                 Claim Early Access Pass
               </button>
               <p class="form-fine">Inclusive of GST · Pan-India cold-chain delivery &amp; WhatsApp launch alerts.</p>
