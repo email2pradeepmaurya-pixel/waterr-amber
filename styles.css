@@ -1130,6 +1130,30 @@ a {
   text-align: center;
 }
 
+.honeypot-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.form-error {
+  margin-bottom: 0.85rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  background: #fdecec;
+  border: 1px solid #f2b8b5;
+  color: #8c1d18;
+  font-size: 0.84rem;
+}
+
+.btn[disabled] {
+  opacity: 0.65;
+  cursor: wait;
+  transform: none;
+}
+
 .waitlist-success {
   text-align: center;
   display: flex;
